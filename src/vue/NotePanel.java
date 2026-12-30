@@ -35,8 +35,10 @@ public class NotePanel extends CrudPanel<Note> {
 
     @Override
     protected JPanel getFormulairePanel() {
-        JPanel form = new JPanel(new GridLayout(2, 3, 5, 5));
+        // 2 lignes x 6 colonnes : Label | Champ | Label | Champ | Label | Champ
+        JPanel form = new JPanel(new GridLayout(2, 6, 5, 5));
 
+        // Ligne 1
         form.add(new JLabel("Étudiant :"));
         cbEtudiant = new JComboBox<>();
         form.add(cbEtudiant);
@@ -49,18 +51,25 @@ public class NotePanel extends CrudPanel<Note> {
         txtValeur = new JTextField();
         form.add(txtValeur);
 
+        // Ligne 2 : cellules vides pour garder l'alignement
+        for (int i = 0; i < 6; i++) {
+            form.add(new JLabel(""));
+        }
+
         return form;
     }
 
     @Override
     public void rafraichir() {
         if (cbEtudiant != null && cbMatiere != null) {
+            // Étudiants
             cbEtudiant.removeAllItems();
             listeEtudiants = new ArrayList<>(service.getEtudiants());
             for (Etudiant e : listeEtudiants) {
                 cbEtudiant.addItem(e.getNomComplet() + " [" + e.getId() + "]");
             }
 
+            // Matières
             cbMatiere.removeAllItems();
             listeMatieres = new ArrayList<>(service.getMatieres());
             for (Matiere m : listeMatieres) {

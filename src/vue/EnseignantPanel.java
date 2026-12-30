@@ -29,8 +29,10 @@ public class EnseignantPanel extends CrudPanel<Enseignant> {
 
     @Override
     protected JPanel getFormulairePanel() {
-        JPanel form = new JPanel(new GridLayout(2, 4, 5, 5));
+        // 2 lignes x 6 colonnes : Label | Champ | Label | Champ | Label | Champ
+        JPanel form = new JPanel(new GridLayout(2, 6, 5, 5));
 
+        // Ligne 1
         form.add(new JLabel("ID :"));
         txtId = new JTextField();
         form.add(txtId);
@@ -43,6 +45,7 @@ public class EnseignantPanel extends CrudPanel<Enseignant> {
         txtPrenom = new JTextField();
         form.add(txtPrenom);
 
+        // Ligne 2
         form.add(new JLabel("Email :"));
         txtEmail = new JTextField();
         form.add(txtEmail);
@@ -50,6 +53,10 @@ public class EnseignantPanel extends CrudPanel<Enseignant> {
         form.add(new JLabel("Spécialité :"));
         txtSpecialite = new JTextField();
         form.add(txtSpecialite);
+
+        // 2 cellules vides pour compléter la ligne (6 colonnes)
+        form.add(new JLabel(""));
+        form.add(new JLabel(""));
 
         return form;
     }
