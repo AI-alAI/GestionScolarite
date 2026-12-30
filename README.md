@@ -144,7 +144,7 @@ private static final String PASSWORD = "VOTRE_MOT_DE_PASSE";
 ![Matières](screenshots/matieres.png)
 
 ### Notes
-![Notes](screenshots/notes.png)
+![Notes](screenshots/note.png)
 
 ---
 
