@@ -135,16 +135,16 @@ private static final String PASSWORD = "VOTRE_MOT_DE_PASSE";
 ## 📸 Aperçu de l'application
 
 ### Étudiants
-![Étudiants](screenshots/etudiants.png)
+screenshots/etudiants.png
 
 ### Enseignants
-![Enseignants](screenshots/enseignants.png)
+screenshots/enseignants.png
 
 ### Matières
-![Matières](screenshots/matieres.png)
+screenshots/matieres.png
 
 ### Notes
-![Notes](screenshots/notes.png)
+screenshots/notes.png
 
 ---
 
