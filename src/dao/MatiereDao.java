@@ -4,9 +4,6 @@ import java.util.List;
 import exception.PersistanceException;
 import modele.Matiere;
 
-/**
- * Interface DAO pour la gestion des matières en base de données.
- */
 public interface MatiereDao {
 
     void ajouter(Matiere m) throws PersistanceException;

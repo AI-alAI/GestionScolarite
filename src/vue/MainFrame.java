@@ -11,16 +11,19 @@ import javax.swing.JTabbedPane;
 import javax.swing.border.LineBorder;
 
 import exception.PersistanceException;
-import service.EcoleService;
+import service.EnseignantService;
+import service.EtudiantService;
+import service.MatiereService;
+import service.NoteService;
 
 public class MainFrame extends JFrame {
 
     private static final long serialVersionUID = 1L;
 
-    private EcoleService service;
-
-    public MainFrame(EcoleService service) {
-        this.service = service;
+    public MainFrame(EtudiantService etudiantService,
+                     EnseignantService enseignantService,
+                     MatiereService matiereService,
+                     NoteService noteService) {
 
         setTitle("Gestion de Scolarité");
         setSize(1100, 700);
@@ -30,10 +33,13 @@ public class MainFrame extends JFrame {
         getContentPane().setBackground(Theme.WHITE);
 
         try {
-            service.charger();
+            etudiantService.charger();
+            enseignantService.charger();
+            matiereService.charger();
+            noteService.chargerNotes();
         } catch (PersistanceException e) {
-            JOptionPane.showMessageDialog(this,
-                    e.getMessage(), "Erreur de chargement", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, e.getMessage(),
+                    "Erreur de chargement", JOptionPane.ERROR_MESSAGE);
         }
 
         JTabbedPane onglets = new JTabbedPane();
@@ -42,10 +48,10 @@ public class MainFrame extends JFrame {
         onglets.setFont(new Font("Segoe UI", Font.BOLD, 14));
         onglets.setBorder(new LineBorder(Theme.GREEN_MAIN, 1));
 
-        onglets.addTab("Étudiants", new EtudiantPanel(service));
-        onglets.addTab("Enseignants", new EnseignantPanel(service));
-        onglets.addTab("Matières", new MatierePanel(service));
-        onglets.addTab("Notes", new NotePanel(service));
+        onglets.addTab("Étudiants", new EtudiantPanel(etudiantService));
+        onglets.addTab("Enseignants", new EnseignantPanel(enseignantService));
+        onglets.addTab("Matières", new MatierePanel(matiereService, enseignantService));
+        onglets.addTab("Notes", new NotePanel(noteService, etudiantService, matiereService));
 
         onglets.addChangeListener(e -> {
             java.awt.Component comp = onglets.getSelectedComponent();

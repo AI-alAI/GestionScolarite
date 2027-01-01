@@ -4,9 +4,6 @@ import java.util.List;
 import exception.PersistanceException;
 import modele.Note;
 
-/**
- * Interface DAO pour la gestion des notes en base de données.
- */
 public interface NoteDao {
 
     void ajouter(Note n, String idEtudiant) throws PersistanceException;

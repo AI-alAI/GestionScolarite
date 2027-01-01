@@ -4,9 +4,7 @@ import java.util.List;
 import exception.PersistanceException;
 import modele.Enseignant;
 
-/**
- * Interface DAO pour la gestion des enseignants en base de données.
- */
+
 public interface EnseignantDao {
 
     void ajouter(Enseignant e) throws PersistanceException;

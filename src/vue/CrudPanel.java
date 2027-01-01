@@ -17,13 +17,10 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import exception.ScolariteException;
-import service.EcoleService;
 
 public abstract class CrudPanel<T> extends JPanel implements Rafraichissable {
 
     private static final long serialVersionUID = 1L;
-
-    protected EcoleService service;
 
     protected JTable table;
     protected DefaultTableModel tableModel;
@@ -41,8 +38,7 @@ public abstract class CrudPanel<T> extends JPanel implements Rafraichissable {
 
     protected List<T> donneesAffichees;
 
-    public CrudPanel(EcoleService service) {
-        this.service = service;
+    public CrudPanel() {
         setLayout(new BorderLayout(10, 10));
         setBackground(Theme.WHITE);
         setBorder(new EmptyBorder(10, 10, 10, 10));

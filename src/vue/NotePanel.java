@@ -14,11 +14,17 @@ import exception.ScolariteException;
 import modele.Etudiant;
 import modele.Matiere;
 import modele.Note;
-import service.EcoleService;
+import service.EtudiantService;
+import service.MatiereService;
+import service.NoteService;
 
 public class NotePanel extends CrudPanel<Note> {
 
     private static final long serialVersionUID = 1L;
+
+    private final NoteService noteService;
+    private final EtudiantService etudiantService;
+    private final MatiereService matiereService;
 
     private JComboBox<String> cbEtudiant;
     private JComboBox<String> cbMatiere;
@@ -28,17 +34,20 @@ public class NotePanel extends CrudPanel<Note> {
     private List<Matiere> listeMatieres = new ArrayList<>();
     private Etudiant etudiantSelectionne;
 
-    public NotePanel(EcoleService service) {
-        super(service);
+    public NotePanel(NoteService noteService,
+                     EtudiantService etudiantService,
+                     MatiereService matiereService) {
+        super();
+        this.noteService = noteService;
+        this.etudiantService = etudiantService;
+        this.matiereService = matiereService;
         rafraichir();
     }
 
     @Override
     protected JPanel getFormulairePanel() {
-        // 2 lignes x 6 colonnes : Label | Champ | Label | Champ | Label | Champ
         JPanel form = new JPanel(new GridLayout(2, 6, 5, 5));
 
-        // Ligne 1
         form.add(new JLabel("Étudiant :"));
         cbEtudiant = new JComboBox<>();
         form.add(cbEtudiant);
@@ -51,7 +60,6 @@ public class NotePanel extends CrudPanel<Note> {
         txtValeur = new JTextField();
         form.add(txtValeur);
 
-        // Ligne 2 : cellules vides pour garder l'alignement
         for (int i = 0; i < 6; i++) {
             form.add(new JLabel(""));
         }
@@ -62,16 +70,14 @@ public class NotePanel extends CrudPanel<Note> {
     @Override
     public void rafraichir() {
         if (cbEtudiant != null && cbMatiere != null) {
-            // Étudiants
             cbEtudiant.removeAllItems();
-            listeEtudiants = new ArrayList<>(service.getEtudiants());
+            listeEtudiants = new ArrayList<>(etudiantService.getEtudiants());
             for (Etudiant e : listeEtudiants) {
                 cbEtudiant.addItem(e.getNomComplet() + " [" + e.getId() + "]");
             }
 
-            // Matières
             cbMatiere.removeAllItems();
-            listeMatieres = new ArrayList<>(service.getMatieres());
+            listeMatieres = new ArrayList<>(matiereService.getMatieres());
             for (Matiere m : listeMatieres) {
                 cbMatiere.addItem(m.getCode() + " - " + m.getIntitule());
             }
@@ -85,7 +91,7 @@ public class NotePanel extends CrudPanel<Note> {
     }
 
     private Etudiant trouverProprietaire(Note note) {
-        for (Etudiant e : service.getEtudiants()) {
+        for (Etudiant e : etudiantService.getEtudiants()) {
             if (e.getNotes().contains(note)) {
                 return e;
             }
@@ -104,7 +110,7 @@ public class NotePanel extends CrudPanel<Note> {
     @Override
     public List<Note> charger() {
         List<Note> toutes = new ArrayList<>();
-        for (Etudiant e : service.getEtudiants()) {
+        for (Etudiant e : etudiantService.getEtudiants()) {
             toutes.addAll(e.getNotes());
         }
         return toutes;
@@ -173,7 +179,7 @@ public class NotePanel extends CrudPanel<Note> {
 
     @Override
     protected void creer(Note n) throws ScolariteException {
-        service.ajouterNote(etudiantSelectionne, n.getMatiere(), n.getValeur());
+        noteService.ajouterNote(etudiantSelectionne, n.getMatiere(), n.getValeur());
     }
 
     @Override
@@ -181,7 +187,7 @@ public class NotePanel extends CrudPanel<Note> {
         original.setMatiere(nouvelles.getMatiere());
         original.setValeur(nouvelles.getValeur());
         try {
-            service.synchroniserNotes();
+            noteService.synchroniserNotes();
         } catch (PersistanceException ex) {
             throw new ScolariteException(ex.getMessage(), ex);
         }
@@ -193,7 +199,7 @@ public class NotePanel extends CrudPanel<Note> {
         if (prop != null) {
             prop.supprimerNote(n);
             try {
-                service.synchroniserNotes();
+                noteService.synchroniserNotes();
             } catch (PersistanceException ex) {
                 throw new ScolariteException(ex.getMessage(), ex);
             }

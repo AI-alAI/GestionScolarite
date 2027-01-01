@@ -10,11 +10,13 @@ import javax.swing.JTextField;
 
 import exception.ScolariteException;
 import modele.Enseignant;
-import service.EcoleService;
+import service.EnseignantService;
 
 public class EnseignantPanel extends CrudPanel<Enseignant> {
 
     private static final long serialVersionUID = 1L;
+
+    private final EnseignantService service;
 
     private JTextField txtId;
     private JTextField txtNom;
@@ -22,8 +24,9 @@ public class EnseignantPanel extends CrudPanel<Enseignant> {
     private JTextField txtEmail;
     private JTextField txtSpecialite;
 
-    public EnseignantPanel(EcoleService service) {
-        super(service);
+    public EnseignantPanel(EnseignantService service) {
+        super();
+        this.service = service;
         rafraichir();
     }
 
